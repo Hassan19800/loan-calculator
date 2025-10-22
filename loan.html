@@ -1,0 +1,105 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8">
+  <title>حاسبة الفائدة المتناقصة بقسط ثابت</title>
+  <style>
+    body {
+      font-family: Arial, sans-serif;
+      text-align: center;
+      background-color: #f4f4f4;
+      padding: 20px;
+      direction: rtl;
+    }
+    img {
+      width: 100px;
+    }
+    .gift-note {
+      font-weight: bold;
+      color: #444;
+      margin-bottom: 20px;
+    }
+    h1 {
+      color: red; /* ✅ العنوان باللون الأحمر */
+    }
+    label {
+      display: block;
+      margin: 10px 0 5px;
+    }
+    input {
+      padding: 8px;
+      width: 200px;
+      font-size: 16px;
+    }
+    button {
+      padding: 10px 20px;
+      margin-top: 15px;
+      font-size: 16px;
+      cursor: pointer;
+    }
+    .summary {
+      margin-top: 25px;
+      font-size: 20px;
+      font-weight: bold;
+      color: red; /* ✅ النتائج والإجماليات باللون الأحمر */
+    }
+  </style>
+</head>
+<body>
+
+  <img src="90.png" alt="لوجو">
+  <div class="gift-note">هدية من قناة حسن أبو الحسن على اليوتيوب</div>
+
+  <h1>حاسبة الفائدة المتناقصة بقسط ثابت</h1>
+
+  <label>قيمة القرض (جنيه):</label>
+  <input type="number" id="amount" />
+
+  <label>عدد السنوات:</label>
+  <input type="number" id="years" />
+
+  <label>نسبة الفائدة السنوية (%):</label>
+  <input type="number" step="0.01" id="interest" />
+
+  <br>
+  <button onclick="calculateLoan()">احسب</button>
+
+  <!-- ✅ مكان عرض النتائج -->
+  <div class="summary" id="summary"></div>
+
+  <script>
+    function calculateLoan() {
+      const amount = parseFloat(document.getElementById("amount").value);
+      const years = parseInt(document.getElementById("years").value);
+      const annualInterest = parseFloat(document.getElementById("interest").value) / 100;
+
+      const months = years * 12;
+      const monthlyInterestRate = annualInterest / 12;
+
+      // ✅ حساب القسط الشهري الثابت
+      const fixedInstallment = amount * monthlyInterestRate / (1 - Math.pow(1 + monthlyInterestRate, -months));
+
+      let remainingPrincipal = amount;
+      let totalInterestPaid = 0;
+
+      for (let i = 1; i <= months; i++) {
+        let interestPayment = remainingPrincipal * monthlyInterestRate;
+        let principalPayment = fixedInstallment - interestPayment;
+        remainingPrincipal -= principalPayment;
+        totalInterestPaid += interestPayment;
+      }
+
+      const totalPayment = fixedInstallment * months;
+
+      // ✅ عرض النتيجة النهائية فقط
+      const summaryHTML = `
+        <p>القسط الشهري الثابت: ${fixedInstallment.toFixed(2)} جنيه</p>
+        <p>إجمالي الفائدة: ${totalInterestPaid.toFixed(2)} جنيه</p>
+        <p>إجمالي المبلغ المدفوع: ${totalPayment.toFixed(2)} جنيه</p>
+      `;
+      document.getElementById("summary").innerHTML = summaryHTML;
+    }
+  </script>
+
+</body>
+</html>
